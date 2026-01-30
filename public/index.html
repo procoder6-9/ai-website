@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini AI Assistant</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+    <style>
+        #result { 
+            white-space: pre-wrap; 
+            background: #202b38; 
+            padding: 20px; 
+            border-radius: 8px; 
+            margin-top: 20px;
+            border: 1px solid #455a64;
+        }
+        .loading { color: #ffa500; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>AI Image Explorer</h1>
+    
+    <label>Prompt:</label>
+    <input type="text" id="prompt" value="Describe this image in detail">
+
+    <label>Image URL:</label>
+    <input type="text" id="imageUrl" value="https://upload.wikimedia.org/wikipedia/commons/1/15/Cat_August_2010-4.jpg">
+
+    <button id="btn">Ask AI</button>
+
+    <div id="result">Response will appear here...</div>
+
+    <script>
+        document.getElementById('btn').addEventListener('click', async () => {
+            const prompt = document.getElementById('prompt').value;
+            const imageUrl = document.getElementById('imageUrl').value;
+            const resultDiv = document.getElementById('result');
+
+            resultDiv.innerHTML = '<span class="loading">Processing...</span>';
+
+            try {
+                // We call our OWN server route /api/ask
+                const response = await fetch(`/api/ask?prompt=${encodeURIComponent(prompt)}&imageurl=${encodeURIComponent(imageUrl)}`);
+                const data = await response.text();
+                resultDiv.textContent = data;
+            } catch (err) {
+                resultDiv.textContent = "Error: Could not connect to the server.";
+            }
+        });
+    </script>
+</body>
+  </html>
